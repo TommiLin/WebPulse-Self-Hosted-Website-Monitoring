@@ -35,9 +35,11 @@ Optional local cron creation is available when the hosting provider allows proc_
 
 ## Updating
 
-The sidebar shows the installed version. The monitor worker checks the official GitHub release once daily when it runs. The installation administrator can also check manually and install an available release from the version panel.
+The sidebar checks the version whenever an authenticated application page opens. A successful check is green, an available update is yellow, and a failed check is red with a link to GitHub releases. The monitor worker checks the official GitHub release once daily when it runs. The installation administrator can also check manually and install an available release from the version panel.
 
 The trusted update administrator is selected by update_admin_user_id in config.local.php. Existing installations default to user ID 1. Confirm this account ID before enabling updates.
+
+Updates display server-reported stage percentages in a circular indicator with a pulsing halo. File installation advances the percentage by completed files. The final 100% state requires a successful installation. Some shared-hosting proxies buffer streaming responses and deliver progress in larger batches. Reduced-motion preferences disable the halo animation.
 
 Automatic updates require PHP zip, outbound HTTPS access to GitHub and writable application files. WebPulse validates archive and file SHA-256 checksums, permits only application paths, backs up the SQLite database and replaced files under var/update-*/, and waits for exclusive application access before replacing files. Requests receive a temporary busy response during installation. A handled file-installation failure restores the original files. Power loss or forced process termination may require manual restoration.
 
@@ -93,6 +95,7 @@ From a clean checkout, run:
 
     python tools/build_release.py
     python tests/check_release.py
+    node tests/version_ui.cjs
 
 Publish the resulting webpulse-installer.zip, webpulse-update.zip, update-manifest.json and SHA256SUMS from dist/ as assets of a GitHub release tagged v<version>. The tag must match version.json and the update manifest. Create a new version for each published change.
 

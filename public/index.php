@@ -9,6 +9,10 @@ header('Cache-Control: no-store'); header('Permissions-Policy: camera=(), microp
 if(cfg('secure_cookie') && !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off') header('Strict-Transport-Security: max-age=31536000');
 startSession();
 initializeLanguage();
+if (($_GET['page']??null)==='update_api') {
+    require dirname(__DIR__).'/src/UpdateEndpoint.php';
+    exit;
+}
 header('Content-Language: '.language());
 if (in_array($_GET['layout']??null,['inline','side','minimal'],true)) {
     setcookie('wp_dashboard_layout',$_GET['layout'],['expires'=>time()+31536000,'path'=>'/','secure'=>(bool)cfg('secure_cookie'),'httponly'=>true,'samesite'=>'Lax']);

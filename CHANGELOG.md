@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Check the release when an authenticated application page opens.
+- Show green current-version, yellow update-available and red check-error states.
+- Offer a GitHub releases link when a check fails.
+- Display streamed server stage percentages in a circular update indicator with a pulsing halo.
+- Respect reduced-motion preferences and show completion or failure explicitly.
+
 ## 1.0.0
 
 - Publish the first versioned GitHub release and install/update archives.

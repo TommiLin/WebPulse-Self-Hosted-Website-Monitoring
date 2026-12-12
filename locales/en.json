@@ -425,7 +425,21 @@
     "Enable the PHP zip extension to install updates.": "Enable the PHP zip extension to install updates.",
     "Owners can access all sites. A Viewer can only view assigned sites. Choose Administrator or Operator to allow site management.": "Owners can access all sites. A Viewer can only view assigned sites. Choose Administrator or Operator to allow site management.",
     "You are running the latest version.": "You are running the latest version.",
-    "All sites in this organization": "All sites in this organization"
+    "All sites in this organization": "All sites in this organization",
+    "Checking version": "Checking version",
+    "Version is current": "Version is current",
+    "Version check failed.": "Version check failed.",
+    "Check releases on GitHub": "Check releases on GitHub",
+    "Installing update": "Installing update",
+    "Update failed. Check the server log and retry.": "Update failed. Check the server log and retry.",
+    "Reload page": "Reload page",
+    "Checking release": "Checking release",
+    "Downloading update": "Downloading update",
+    "Verifying files": "Verifying files",
+    "Creating backup": "Creating backup",
+    "Installing files": "Installing files",
+    "Restoring files": "Restoring files",
+    "Update complete": "Update complete"
   },
   "plurals": {
     "monitor_count": {

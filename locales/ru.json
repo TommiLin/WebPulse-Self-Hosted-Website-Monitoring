@@ -425,7 +425,21 @@
     "Update available": "Доступно обновление",
     "Check for updates": "Проверить обновления",
     "Install the update? A backup will be created.": "Установить обновление? Будет создана резервная копия.",
-    "Install update": "Установить обновление"
+    "Install update": "Установить обновление",
+    "Checking version": "Проверка версии",
+    "Version is current": "Установлена актуальная версия",
+    "Version check failed.": "Ошибка проверки версии.",
+    "Check releases on GitHub": "Проверить релизы на GitHub",
+    "Installing update": "Установка обновления",
+    "Update failed. Check the server log and retry.": "Не удалось обновить приложение. Проверьте журнал сервера и повторите попытку.",
+    "Reload page": "Перезагрузить страницу",
+    "Checking release": "Проверка релиза",
+    "Downloading update": "Скачивание обновления",
+    "Verifying files": "Проверка файлов",
+    "Creating backup": "Создание резервной копии",
+    "Installing files": "Установка файлов",
+    "Restoring files": "Восстановление файлов",
+    "Update complete": "Обновление завершено"
   },
   "plurals": {
     "monitor_count": {

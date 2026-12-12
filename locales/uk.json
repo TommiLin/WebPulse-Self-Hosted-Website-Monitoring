@@ -425,7 +425,21 @@
     "Enable the PHP zip extension to install updates.": "Увімкніть розширення PHP zip для встановлення оновлень.",
     "Owners can access all sites. A Viewer can only view assigned sites. Choose Administrator or Operator to allow site management.": "Власники мають доступ до всіх сайтів. Спостерігач може лише переглядати призначені сайти. Для керування сайтами виберіть роль адміністратора або оператора.",
     "You are running the latest version.": "Ви використовуєте останню версію.",
-    "All sites in this organization": "Усі сайти організації"
+    "All sites in this organization": "Усі сайти організації",
+    "Checking version": "Перевірка версії",
+    "Version is current": "Установлено актуальну версію",
+    "Version check failed.": "Помилка перевірки версії.",
+    "Check releases on GitHub": "Перевірити релізи на GitHub",
+    "Installing update": "Встановлення оновлення",
+    "Update failed. Check the server log and retry.": "Не вдалося оновити застосунок. Перевірте журнал сервера та повторіть спробу.",
+    "Reload page": "Перезавантажити сторінку",
+    "Checking release": "Перевірка релізу",
+    "Downloading update": "Завантаження оновлення",
+    "Verifying files": "Перевірка файлів",
+    "Creating backup": "Створення резервної копії",
+    "Installing files": "Встановлення файлів",
+    "Restoring files": "Відновлення файлів",
+    "Update complete": "Оновлення завершено"
   },
   "plurals": {
     "monitor_count": {

@@ -62,10 +62,13 @@ function latestRelease(): array {
     return $result;
 }
 
-function applyApplicationUpdate(): void {
+function applyApplicationUpdate(?callable $progress=null): void {
+    $report=$progress??static function(int $percent,string $stage): void {};
+    $report(2,'Checking release');
     if (!class_exists('ZipArchive')) throw new DomainException(t('Enable the PHP zip extension to install updates.'));
     $release=latestRelease();
     if (!version_compare($release['version'],appVersion(),'>')) throw new DomainException(t('You are running the latest version.'));
+    $report(10,'Downloading update');
     $manifest=json_decode(releaseRequest($release['assets']['update-manifest.json']),true,32,JSON_THROW_ON_ERROR);
     if (($manifest['version']??null)!==$release['version'] || !is_array($manifest['files']??null) || !preg_match('/^[a-f0-9]{64}$/D',$manifest['sha256']??'')) throw new RuntimeException('Invalid update manifest.');
     if (version_compare(PHP_VERSION,$manifest['minimum_php']??'8.2','<')) throw new RuntimeException('This release requires a newer PHP version.');
@@ -75,6 +78,7 @@ function applyApplicationUpdate(): void {
     $directory=$root.'/var/update-'.bin2hex(random_bytes(8));
     if (!mkdir($directory,0700)) throw new RuntimeException('Cannot create update directory.');
     $archive=releaseRequest($release['assets']['webpulse-update.zip'],16777216);
+    $report(35,'Verifying files');
     if (!hash_equals($manifest['sha256'],hash('sha256',$archive))) throw new RuntimeException('Update checksum mismatch.');
     file_put_contents($directory.'/package.zip',$archive);
     $zip=new ZipArchive();
@@ -104,6 +108,7 @@ function applyApplicationUpdate(): void {
     $written=[];
     $originals=[];
     try {
+        $report(55,'Creating backup');
         db()->exec('VACUUM INTO '.db()->quote($directory.'/database.sqlite'));
         if (!mkdir($directory.'/files',0700)) throw new RuntimeException('Cannot create file backup.');
         foreach ($contents as $path=>$content) {
@@ -115,7 +120,9 @@ function applyApplicationUpdate(): void {
                 if (file_put_contents($backup,$originals[$path])===false) throw new RuntimeException('Cannot back up application files.');
             }
         }
+        $installed=0;
         foreach ($contents as $path=>$content) {
+            $report(70+(int)floor(29*$installed/count($contents)),'Installing files');
             $target=$root.'/'.$path;
             $temporary=$directory.'/stage-'.bin2hex(random_bytes(6));
             if (file_put_contents($temporary,$content,LOCK_EX)!==strlen($content) || !rename($temporary,$target)) {
@@ -123,9 +130,11 @@ function applyApplicationUpdate(): void {
                 throw new RuntimeException('Could not replace an application file.');
             }
             $written[]=$path;
+            $installed++;
             if (function_exists('opcache_invalidate')) opcache_invalidate($target,true);
         }
     } catch (Throwable $error) {
+        $report(0,'Restoring files');
         foreach (array_reverse($written) as $path) {
             $target=$root.'/'.$path;
             if ($originals[$path]===null) @unlink($target);
@@ -134,5 +143,5 @@ function applyApplicationUpdate(): void {
         }
         throw $error;
     } finally {flock($applicationLock,LOCK_UN);}
+    $report(100,'Update complete');
 }
-

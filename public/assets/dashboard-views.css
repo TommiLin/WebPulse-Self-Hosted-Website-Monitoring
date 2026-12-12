@@ -117,3 +117,25 @@
 .monitor-title .actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .monitor-title .actions form {margin:0}
 .monitor-title .delete-form {margin:0;border:0;padding:0}
+
+.version-panel {border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.version-panel p {margin:6px 0;font-size:12px}
+.version-panel [hidden] {display:none!important}
+.version-panel.version-current {background:#0d51352b;border-color:#269466;color:#238454}
+.version-panel.version-available {background:#9b740d21;border-color:#c29524;color:#86600b}
+.version-panel.version-error {background:#a52d3321;border-color:#d45460;color:#c32d40}
+html[data-theme=dark] .version-panel.version-current {color:#7ee2b3}
+html[data-theme=dark] .version-panel.version-available {color:#f4d475}
+html[data-theme=dark] .version-panel.version-error {color:#ff9ca7}
+.version-panel a {color:inherit;text-decoration:underline}
+.update-progress {text-align:center;padding:12px 0}
+.update-orbit {position:relative;isolation:isolate;width:92px;height:92px;margin:8px auto;color:inherit}
+.update-orbit:before {content:"";position:absolute;inset:6px;border-radius:50%;z-index:-1;box-shadow:0 0 20px 5px currentColor;opacity:.12}
+.update-progress.is-running .update-orbit:before {animation:update-halo 2s ease-in-out infinite}
+.update-orbit svg {display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.update-orbit circle {fill:none;stroke-width:5}
+.update-track {stroke:currentColor;opacity:.18}
+.update-arc {stroke:currentColor;stroke-dasharray:0 100;stroke-linecap:round;transition:stroke-dasharray .3s}
+.update-orbit strong {position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-variant-numeric:tabular-nums}
+@keyframes update-halo {0%,100%{opacity:.1;transform:scale(.94)}50%{opacity:.4;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce) {.update-progress.is-running .update-orbit:before{animation:none}.update-arc{transition:none}}
