@@ -1,0 +1,11 @@
+# Apache shared-hosting entry point. public/ remains the preferred DocumentRoot.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "(?i)^(?:config\.(?:local|example)\.php|README\.md|VERIFICATION\.md|\.gitignore|.*\.(?:sqlite(?:-(?:wal|shm))?|db|zip|log|ini|sql|lock|bak))$">
+    Require all denied
+</FilesMatch>
+# Private directories also contain their own deny rules for hosts without rewrite.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:bin|database|src|var|tests|locales|\.git)(?:/|$) - [F,L,NC]
+</IfModule>

@@ -1,0 +1,9 @@
+/config.local.php
+/var/*
+!/var/.htaccess
+!/var/.gitkeep
+/dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log

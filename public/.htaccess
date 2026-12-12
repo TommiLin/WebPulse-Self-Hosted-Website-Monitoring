@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+Require all granted
+<FilesMatch "\.(?:sqlite|db|zip|log|ini|sql|lock|bak)$">
+  Require all denied
+</FilesMatch>
